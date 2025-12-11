@@ -1,0 +1,88 @@
+═══════════════════════════════════════════════════════════
+  CARA MEMBUKA WEB SIG DESA PANGGANG
+═══════════════════════════════════════════════════════════
+
+LANGKAH 1: Install Dependencies
+────────────────────────────────
+Buka Command Prompt di folder ini, lalu ketik:
+    composer install
+
+Tunggu sampai selesai (bisa beberapa menit)
+
+
+LANGKAH 2: Buat File .env
+──────────────────────────
+Jika belum ada, ketik:
+    copy .env.example .env
+
+Jika .env.example tidak ada, buat file .env manual dan isi:
+    DB_DATABASE=sig_panggang
+    DB_USERNAME=root
+    DB_PASSWORD=
+
+
+LANGKAH 3: Generate Key
+────────────────────────
+    php artisan key:generate
+
+
+LANGKAH 4: Buat Database
+─────────────────────────
+1. Buka XAMPP Control Panel
+2. Start MySQL (harus hijau)
+3. Buka: http://localhost/phpmyadmin
+4. Klik "New" untuk buat database
+5. Nama: sig_panggang
+6. Collation: utf8mb4_unicode_ci
+7. Klik "Create"
+
+
+LANGKAH 5: Migrate Database
+────────────────────────────
+    php artisan migrate
+    php artisan db:seed
+    php artisan storage:link
+
+
+LANGKAH 6: Jalankan Server
+───────────────────────────
+    php artisan serve
+
+
+LANGKAH 7: Buka Browser
+────────────────────────
+Akses: http://localhost:8000
+
+
+═══════════════════════════════════════════════════════════
+  ATAU GUNAKAN FILE .BAT YANG SUDAH DISEDIAKAN:
+═══════════════════════════════════════════════════════════
+
+1. Double-click: SETUP_LENGKAP.bat
+   (Akan setup otomatis)
+
+2. Setelah database dibuat, double-click: MIGRATE_DAN_SEEDER.bat
+
+3. Double-click: JALANKAN_SERVER.bat
+   (Untuk menjalankan server)
+
+4. Buka browser: http://localhost:8000
+
+
+═══════════════════════════════════════════════════════════
+  LOGIN DEFAULT ADMIN:
+═══════════════════════════════════════════════════════════
+Email: admin@panggang.desa.id
+Password: admin123
+
+
+═══════════════════════════════════════════════════════════
+  JIKA ADA ERROR:
+═══════════════════════════════════════════════════════════
+
+Baca file: SOLUSI_MASALAH.md
+
+
+═══════════════════════════════════════════════════════════
+
+

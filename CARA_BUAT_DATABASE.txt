@@ -1,0 +1,75 @@
+═══════════════════════════════════════════════════════════
+  CARA MEMBUAT DATABASE sig_panggang
+═══════════════════════════════════════════════════════════
+
+ERROR yang muncul:
+"Unknown database 'sig_panggang'"
+
+Solusi: Buat database dulu!
+
+═══════════════════════════════════════════════════════════
+  CARA 1: Via phpMyAdmin (MUDAH)
+═══════════════════════════════════════════════════════════
+
+1. Buka XAMPP Control Panel
+2. Start MySQL (harus hijau/running)
+3. Klik tombol "Admin" di baris MySQL
+   ATAU buka langsung: http://localhost/phpmyadmin
+
+4. Di halaman phpMyAdmin:
+   - Klik tab "SQL" di bagian atas
+   - Copy query berikut dan paste:
+
+   CREATE DATABASE IF NOT EXISTS sig_panggang 
+   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+   - Klik tombol "Go" atau tekan Ctrl+Enter
+
+5. Database akan muncul di sidebar kiri dengan nama "sig_panggang"
+
+6. Setelah database dibuat, jalankan:
+   - MIGRATE_DAN_SEEDER.bat
+   ATAU
+   - php artisan migrate
+   - php artisan db:seed
+
+7. Jalankan server:
+   php artisan serve
+
+8. Buka: http://localhost:8000
+
+═══════════════════════════════════════════════════════════
+  CARA 2: Via Command Line MySQL
+═══════════════════════════════════════════════════════════
+
+1. Buka Command Prompt
+2. Masuk ke folder MySQL XAMPP:
+   cd C:\xampp\mysql\bin
+
+3. Login ke MySQL:
+   mysql.exe -u root
+
+4. Jalankan query:
+   CREATE DATABASE sig_panggang CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+5. Keluar dari MySQL:
+   exit;
+
+6. Kembali ke folder project dan jalankan migration
+
+═══════════════════════════════════════════════════════════
+  CARA 3: Via File SQL
+═══════════════════════════════════════════════════════════
+
+1. Buka phpMyAdmin
+2. Klik tab "Import"
+3. Pilih file: BUAT_DATABASE.sql
+4. Klik "Go"
+
+═══════════════════════════════════════════════════════════
+
+Setelah database dibuat, aplikasi akan bisa diakses!
+
+═══════════════════════════════════════════════════════════
+
+
