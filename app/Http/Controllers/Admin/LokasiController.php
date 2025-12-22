@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Lokasi;
 use Illuminate\Http\Request;
 
+use Illuminate\Support\Facades\Storage;
+
 class LokasiController extends Controller
 {
     public function __construct()
@@ -28,13 +30,19 @@ class LokasiController extends Controller
     {
         $validated = $request->validate([
             'nama' => 'required|string|max:255',
-            'kategori' => 'required|in:kuliner,kost,kathering,caffe,kecantikan',
+            'kategori' => 'required|string',
             'alamat' => 'required|string',
             'latitude' => 'required|numeric|between:-90,90',
             'longitude' => 'required|numeric|between:-180,180',
             'deskripsi' => 'nullable|string',
             'kontak' => 'nullable|string|max:255',
+            'foto' => 'nullable|image|max:2048',
         ]);
+
+        if ($request->hasFile('foto')) {
+            $path = $request->file('foto')->store('lokasi', 'public');
+            $validated['foto'] = $path;
+        }
 
         Lokasi::create($validated);
 
@@ -51,13 +59,23 @@ class LokasiController extends Controller
     {
         $validated = $request->validate([
             'nama' => 'required|string|max:255',
-            'kategori' => 'required|in:kuliner,kost,kathering,caffe,kecantikan',
+            'kategori' => 'required|string',
             'alamat' => 'required|string',
             'latitude' => 'required|numeric|between:-90,90',
             'longitude' => 'required|numeric|between:-180,180',
             'deskripsi' => 'nullable|string',
             'kontak' => 'nullable|string|max:255',
+            'foto' => 'nullable|image|max:2048',
         ]);
+
+        if ($request->hasFile('foto')) {
+            // Delete old photo
+            if ($lokasi->foto) {
+                Storage::disk('public')->delete($lokasi->foto);
+            }
+            $path = $request->file('foto')->store('lokasi', 'public');
+            $validated['foto'] = $path;
+        }
 
         $lokasi->update($validated);
 
@@ -67,6 +85,10 @@ class LokasiController extends Controller
 
     public function destroy(Lokasi $lokasi)
     {
+        if ($lokasi->foto) {
+            Storage::disk('public')->delete($lokasi->foto);
+        }
+        
         $lokasi->delete();
 
         return redirect()->route('admin.lokasi.index')

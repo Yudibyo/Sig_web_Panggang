@@ -39,7 +39,7 @@
         <h1 class="text-3xl font-bold mb-6">Tambah Data Lokasi</h1>
         
         <div class="form-card">
-            <form action="{{ route('admin.lokasi.store') }}" method="POST">
+            <form action="{{ route('admin.lokasi.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 
                 <div class="grid md:grid-cols-2 gap-6 mb-6">
@@ -57,6 +57,7 @@
                         <select name="kategori" required
                             class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <option value="">Pilih Kategori</option>
+                            <option value="umkm" {{ old('kategori') === 'umkm' ? 'selected' : '' }}>UMKM</option>
                             <option value="kuliner" {{ old('kategori') === 'kuliner' ? 'selected' : '' }}>Kuliner</option>
                             <option value="kost" {{ old('kategori') === 'kost' ? 'selected' : '' }}>Kost</option>
                             <option value="kathering" {{ old('kategori') === 'kathering' ? 'selected' : '' }}>Kathering</option>
@@ -67,6 +68,17 @@
                             <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                         @enderror
                     </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2">Foto Lokasi</label>
+                    <input type="file" name="foto" accept="image/*"
+                        class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <p class="text-xs text-slate-400 mt-1">Format: JPG, PNG, JPEG. Max: 2MB.</p>
+                    @error('foto')
+                        <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
                 </div>
                 
                 <div class="mb-6">

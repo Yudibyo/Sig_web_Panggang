@@ -11,7 +11,8 @@ class HomeController extends Controller
 {
     public function index()
     {
-        return view('home');
+        $umkm = Lokasi::where('kategori', 'umkm')->latest()->get();
+        return view('home', compact('umkm'));
     }
 
     public function peta()
@@ -25,9 +26,6 @@ class HomeController extends Controller
 
     public function laporan()
     {
-        $penduduk = Penduduk::all();
-        $lokasi = Lokasi::all();
-        
         $stats = [
             'total_penduduk' => 3659,
             'penduduk_laki' => 1795,
@@ -38,7 +36,8 @@ class HomeController extends Controller
             'total_fasilitas' => Lokasi::count(),
         ];
 
-        return view('laporan', compact('stats', 'penduduk', 'lokasi'));
+        // Halaman laporan hanya menampilkan angka ringkasan saja
+        return view('laporan', compact('stats'));
     }
 
     public function tentang()

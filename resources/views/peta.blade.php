@@ -141,6 +141,7 @@
                     <input type="text" id="searchInput" placeholder="Cari lokasi..." 
                         class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <i class="fas fa-search absolute right-3 top-2.5 text-slate-400"></i>
+                    <div id="searchSuggestions" class="absolute left-0 right-0 top-full mt-1 bg-slate-800 border border-slate-700 rounded-lg shadow-lg max-h-60 overflow-y-auto hidden z-50"></div>
                 </div>
             </div>
             
@@ -169,16 +170,14 @@
                     </label>
                 </div>
             </div>
-            
-            <div>
-                <a href="{{ route('laporan.download.csv') }}" class="block w-full bg-green-500 hover:bg-green-600 px-4 py-2 rounded-lg text-sm text-center transition-colors text-white">
-                    <i class="fas fa-download mr-1"></i> Download CSV
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-700">
+                <a href="{{ route('laporan.download.csv') }}" class="flex items-center justify-center bg-slate-700 hover:bg-slate-600 px-3 py-2 rounded-lg text-xs text-center transition-colors text-white group" title="Download CSV">
+                    <i class="fas fa-file-csv mr-2 text-green-400 group-hover:text-green-300 text-lg"></i>
+                    <span>CSV</span>
                 </a>
-            </div>
-
-            <div>
-                 <a href="{{ route('home') }}" class="block w-full bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded-lg text-sm text-center transition-colors text-white">
-                    <i class="fas fa-home mr-1"></i> Kembali ke Home
+                 <a href="{{ route('home') }}" class="flex items-center justify-center bg-slate-700 hover:bg-slate-600 px-3 py-2 rounded-lg text-xs text-center transition-colors text-white group" title="Kembali ke Home">
+                    <i class="fas fa-home mr-2 text-blue-400 group-hover:text-blue-300 text-lg"></i>
+                    <span>Home</span>
                 </a>
             </div>
         </div>
@@ -268,6 +267,8 @@
     // Fix asset paths for QGIS markers and images
     L.Icon.Default.prototype._getIconUrl = function (name) {
         var baseUrl = '{{ asset("qgis-assets/css/images") }}';
+        // Remove trailing slash if exists
+        baseUrl = baseUrl.replace(/\/$/, '');
         if (name === 'icon') {
             return baseUrl + '/marker-icon.png';
         } else if (name === 'icon-2x') {
@@ -485,16 +486,30 @@
                     kathering: '#f97316',  // Orange
                     caffe: '#8b5cf6',      // Violet
                     kecantikan: '#ec4899', // Pink
+                    umkm: '#10b981',       // Emerald
                     lainnya: '#6b7280'
+                };
+
+                const icons = {
+                    kuliner: 'fa-utensils',
+                    kost: 'fa-bed',
+                    kathering: 'fa-box-open',
+                    caffe: 'fa-coffee',
+                    kecantikan: 'fa-spa',
+                    umkm: 'fa-store',
+                    lainnya: 'fa-map-marker-alt'
                 };
                 
                 const color = colors[loc.kategori] || '#6b7280';
+                const icon = icons[loc.kategori] || 'fa-map-marker-alt';
                 
                 const customIcon = L.divIcon({
                     className: 'custom-marker',
-                    html: `<div style="background-color: ${color}; width: 24px; height: 24px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.3);"></div>`,
-                    iconSize: [24, 24],
-                    iconAnchor: [12, 24]
+                    html: `<div class="marker-pin" style="background-color: ${color}; position: relative; width: 32px; height: 32px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas ${icon}" style="transform: rotate(45deg); color: white; font-size: 14px;"></i>
+                           </div>`,
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 32]
                 });
                 
                 const marker = L.marker([parseFloat(loc.latitude), parseFloat(loc.longitude)], {
@@ -546,6 +561,11 @@
         
         content.innerHTML = `
             <div class="space-y-4">
+                ${loc.foto ? `
+                <div class="w-full h-48 rounded-lg overflow-hidden">
+                    <img src="{{ asset('storage') }}/${loc.foto}" alt="${loc.nama}" class="w-full h-full object-cover">
+                </div>
+                ` : ''}
                 <div>
                     <h4 class="font-semibold text-lg mb-2">${loc.nama || 'Tidak ada nama'}</h4>
                     <span class="inline-block bg-blue-500 text-xs px-2 py-1 rounded">${loc.kategori || 'Tidak ada kategori'}</span>
@@ -697,13 +717,40 @@
         document.getElementById('infoPanel').classList.remove('active');
     });
     
-    document.getElementById('searchInput').addEventListener('input', (e) => {
+    const searchInput = document.getElementById('searchInput');
+    const suggestionsBox = document.getElementById('searchSuggestions');
+    
+    // Close suggestions when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
+            suggestionsBox.classList.add('hidden');
+        }
+    });
+
+    searchInput.addEventListener('input', (e) => {
         const query = e.target.value.toLowerCase();
-        markers.forEach(marker => {
+        
+        if (query.length < 1) {
+            suggestionsBox.classList.add('hidden');
+            // Show all markers if query is empty
+             markers.forEach(marker => {
+                 if (!markerClusterGroup.hasLayer(marker)) {
+                     markerClusterGroup.addLayer(marker);
+                 }
+             });
+            return;
+        }
+
+        const matches = markers.filter(marker => {
             const loc = marker.lokasiData;
-            if (loc && (loc.nama.toLowerCase().includes(query) || 
+            return loc && (loc.nama.toLowerCase().includes(query) || 
                 (loc.alamat && loc.alamat.toLowerCase().includes(query)) ||
-                loc.kategori.toLowerCase().includes(query))) {
+                loc.kategori.toLowerCase().includes(query));
+        });
+        
+        // Filter map markers
+        markers.forEach(marker => {
+            if (matches.includes(marker)) {
                 if (!markerClusterGroup.hasLayer(marker)) {
                     markerClusterGroup.addLayer(marker);
                 }
@@ -713,6 +760,55 @@
                 }
             }
         });
+
+        // Show suggestions
+        if (matches.length > 0) {
+            suggestionsBox.innerHTML = matches.slice(0, 10).map(marker => { // Limit to 10 suggestions
+                const loc = marker.lokasiData;
+                return `
+                    <div class="px-4 py-2 hover:bg-slate-700 cursor-pointer transition-colors border-b border-slate-700 last:border-0 suggestion-item" data-id="${loc.id}">
+                        <div class="font-medium text-slate-200">${loc.nama}</div>
+                        <div class="text-xs text-slate-400 truncate">${loc.alamat || loc.kategori}</div>
+                    </div>
+                `;
+            }).join('');
+            
+            suggestionsBox.classList.remove('hidden');
+            
+            // Add click handlers
+            suggestionsBox.querySelectorAll('.suggestion-item').forEach(item => {
+                item.addEventListener('click', () => {
+                   const id = item.getAttribute('data-id');
+                   const selectedMarker = markers.find(m => m.lokasiData.id == id);
+                   
+                   if (selectedMarker) {
+                       map.flyTo(selectedMarker.getLatLng(), 18, {
+                           duration: 1.5
+                       });
+                       
+                       // Wait for zoom then open popup
+                       setTimeout(() => {
+                           if (markerClusterGroup.hasLayer(selectedMarker)) {
+                               markerClusterGroup.zoomToShowLayer(selectedMarker, () => {
+                                   selectedMarker.openPopup();
+                                   showInfoPanel(selectedMarker.lokasiData);
+                               });
+                           } else {
+                               // Should be visible now
+                               selectedMarker.openPopup();
+                               showInfoPanel(selectedMarker.lokasiData);
+                           }
+                       }, 1000);
+                       
+                       searchInput.value = selectedMarker.lokasiData.nama;
+                       suggestionsBox.classList.add('hidden');
+                   }
+                });
+            });
+            
+        } else {
+            suggestionsBox.classList.add('hidden');
+        }
     });
     
     document.querySelectorAll('.filter-category').forEach(checkbox => {

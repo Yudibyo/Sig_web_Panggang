@@ -39,7 +39,7 @@
         <h1 class="text-3xl font-bold mb-6">Edit Data Lokasi</h1>
         
         <div class="form-card">
-            <form action="{{ route('admin.lokasi.update', $lokasi) }}" method="POST">
+            <form action="{{ route('admin.lokasi.update', $lokasi) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
                 
@@ -57,6 +57,7 @@
                         <label class="block text-sm font-medium mb-2">Kategori *</label>
                         <select name="kategori" required
                             class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="umkm" {{ old('kategori', $lokasi->kategori) === 'umkm' ? 'selected' : '' }}>UMKM</option>
                             <option value="kuliner" {{ old('kategori', $lokasi->kategori) === 'kuliner' ? 'selected' : '' }}>Kuliner</option>
                             <option value="kost" {{ old('kategori', $lokasi->kategori) === 'kost' ? 'selected' : '' }}>Kost</option>
                             <option value="kathering" {{ old('kategori', $lokasi->kategori) === 'kathering' ? 'selected' : '' }}>Kathering</option>
@@ -67,6 +68,26 @@
                             <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
                         @enderror
                     </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2">Foto Lokasi</label>
+                    <div class="flex items-center space-x-4">
+                        @if($lokasi->foto)
+                            <div class="relative w-24 h-24 rounded-lg overflow-hidden border border-slate-700">
+                                <img src="{{ asset('storage/' . $lokasi->foto) }}" alt="{{ $lokasi->nama }}" class="w-full h-full object-cover">
+                            </div>
+                        @endif
+                        <div class="flex-1">
+                            <input type="file" name="foto" accept="image/*"
+                                class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <p class="text-xs text-slate-400 mt-1">Format: JPG, PNG, JPEG. Max: 2MB. Biarkan kosong jika tidak ingin mengubah foto.</p>
+                        </div>
+                    </div>
+                    @error('foto')
+                        <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
                 </div>
                 
                 <div class="mb-6">

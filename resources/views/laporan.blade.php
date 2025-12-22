@@ -83,64 +83,6 @@
                 </div>
             </div>
             
-            <!-- Data Tables -->
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="report-card">
-                    <h3 class="text-xl font-bold mb-4">Data Penduduk</h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm">
-                            <thead>
-                                <tr class="border-b border-slate-700">
-                                    <th class="text-left py-2">NIK</th>
-                                    <th class="text-left py-2">Nama</th>
-                                    <th class="text-left py-2">JK</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse($penduduk->take(10) as $p)
-                                <tr class="border-b border-slate-800">
-                                    <td class="py-2">{{ $p->nik }}</td>
-                                    <td class="py-2">{{ $p->nama }}</td>
-                                    <td class="py-2">{{ $p->jenis_kelamin }}</td>
-                                </tr>
-                                @empty
-                                <tr>
-                                    <td colspan="3" class="text-center py-4 text-slate-400">Tidak ada data</td>
-                                </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                
-                <div class="report-card">
-                    <h3 class="text-xl font-bold mb-4">Data Lokasi</h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm">
-                            <thead>
-                                <tr class="border-b border-slate-700">
-                                    <th class="text-left py-2">Nama</th>
-                                    <th class="text-left py-2">Kategori</th>
-                                    <th class="text-left py-2">Alamat</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse($lokasi->take(10) as $l)
-                                <tr class="border-b border-slate-800">
-                                    <td class="py-2">{{ $l->nama }}</td>
-                                    <td class="py-2">{{ $l->kategori }}</td>
-                                    <td class="py-2 text-xs">{{ mb_substr($l->alamat, 0, 30) }}{{ strlen($l->alamat) > 30 ? '...' : '' }}</td>
-                                </tr>
-                                @empty
-                                <tr>
-                                    <td colspan="3" class="text-center py-4 text-slate-400">Tidak ada data</td>
-                                </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 @endsection

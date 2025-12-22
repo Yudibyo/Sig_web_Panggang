@@ -45,7 +45,7 @@
                 <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
                     <i class="fas fa-map-marked-alt text-white"></i>
                 </div>
-                <span class="text-xl font-bold">SIG Desa Panggang</span>
+                <span class="text-xl font-bold">UMKM Desa Panggang</span>
             </div>
 
             <button id="mobileMenuBtn" class="md:hidden text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-lg px-2" aria-label="Buka menu">
@@ -107,7 +107,7 @@
                     Kecamatan Jepara, Kabupaten Jepara
                 </p>
                 <p class="text-lg text-slate-400 mb-10 max-w-2xl mx-auto">
-                    Peta interaktif menampilkan batas wilayah, titik-titik penting, dan informasi penduduk Desa Panggang
+                    Peta interaktif menampilkan batas wilayah, titik-titik UMKM, dan informasi Desa Panggang
                 </p>
                 <a href="{{ route('peta') }}" class="inline-block bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all transform hover:scale-105 shadow-lg">
                     <i class="fas fa-map mr-2"></i>
@@ -122,27 +122,35 @@
         <div class="max-w-7xl mx-auto">
             <h2 class="text-4xl font-bold text-center mb-12">Fitur Aplikasi</h2>
             <div class="grid md:grid-cols-3 gap-8">
-                <div class="floating-card rounded-2xl p-8 text-center">
-                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fas fa-map text-2xl text-white"></i>
+                <a href="{{ route('peta') }}" class="block group">
+                    <div class="floating-card rounded-2xl p-8 text-center h-full transition-transform group-hover:-translate-y-2">
+                        <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-blue-400 transition-colors">
+                            <i class="fas fa-map text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4 text-white group-hover:text-blue-400">Peta Interaktif</h3>
+                        <p class="text-slate-400">Jelajahi peta desa dengan batas wilayah dan titik-titik penting</p>
                     </div>
-                    <h3 class="text-xl font-semibold mb-4">Peta Interaktif</h3>
-                    <p class="text-slate-400">Jelajahi peta desa dengan batas wilayah dan titik-titik penting</p>
-                </div>
-                <div class="floating-card rounded-2xl p-8 text-center">
-                    <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fas fa-chart-bar text-2xl text-white"></i>
+                </a>
+                
+                <a href="{{ route('laporan') }}" class="block group">
+                    <div class="floating-card rounded-2xl p-8 text-center h-full transition-transform group-hover:-translate-y-2">
+                        <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-purple-400 transition-colors">
+                            <i class="fas fa-chart-bar text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4 text-white group-hover:text-purple-400">Statistik Penduduk</h3>
+                        <p class="text-slate-400">Lihat data statistik penduduk dan fasilitas desa</p>
                     </div>
-                    <h3 class="text-xl font-semibold mb-4">Statistik Penduduk</h3>
-                    <p class="text-slate-400">Lihat data statistik penduduk dan fasilitas desa</p>
-                </div>
-                <div class="floating-card rounded-2xl p-8 text-center">
-                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fas fa-download text-2xl text-white"></i>
+                </a>
+                
+                <a href="{{ route('laporan') }}" class="block group">
+                    <div class="floating-card rounded-2xl p-8 text-center h-full transition-transform group-hover:-translate-y-2">
+                        <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-green-400 transition-colors">
+                            <i class="fas fa-download text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4 text-white group-hover:text-green-400">Download Laporan</h3>
+                        <p class="text-slate-400">Download laporan dalam format PDF, PNG, atau CSV</p>
                     </div>
-                    <h3 class="text-xl font-semibold mb-4">Download Laporan</h3>
-                    <p class="text-slate-400">Download laporan dalam format PDF, PNG, atau CSV</p>
-                </div>
+                </a>
             </div>
         </div>
     </section>

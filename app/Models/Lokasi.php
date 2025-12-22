@@ -19,6 +19,7 @@ class Lokasi extends Model
         'longitude',
         'deskripsi',
         'kontak',
+        'foto',
     ];
 
     protected function casts(): array

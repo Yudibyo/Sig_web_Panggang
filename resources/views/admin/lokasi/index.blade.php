@@ -38,6 +38,7 @@
                 <thead class="bg-slate-700">
                     <tr>
                         <th class="px-4 py-3 text-left">Nama</th>
+                        <th class="px-4 py-3 text-left">Foto</th>
                         <th class="px-4 py-3 text-left">Kategori</th>
                         <th class="px-4 py-3 text-left">Alamat</th>
                         <th class="px-4 py-3 text-left">Koordinat</th>
@@ -48,6 +49,15 @@
                     @forelse($lokasi as $l)
                     <tr class="border-b border-slate-700 hover:bg-slate-800/50">
                         <td class="px-4 py-3">{{ $l->nama }}</td>
+                        <td class="px-4 py-3">
+                            @if($l->foto)
+                                <img src="{{ asset('storage/' . $l->foto) }}" alt="{{ $l->nama }}" class="w-12 h-12 rounded-lg object-cover bg-slate-700">
+                            @else
+                                <div class="w-12 h-12 rounded-lg bg-slate-700 flex items-center justify-center">
+                                    <i class="fas fa-image text-slate-500"></i>
+                                </div>
+                            @endif
+                        </td>
                         <td class="px-4 py-3">
                             <span class="bg-blue-500/20 text-blue-400 px-2 py-1 rounded text-xs">{{ $l->kategori }}</span>
                         </td>
